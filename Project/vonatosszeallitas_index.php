@@ -35,37 +35,37 @@ include("include/functions.php");
             transform: scaleX(1);
         }
 
+        header
+        {
+            background-image: url("kepek/DSC_1830.JPG");
+            background-size: cover;
+            background-repeat: no-repeat;
+            height:600px;
+            background-position: center 40%;
+        }
+
         
 
     </style>
 
 <body>
     <div id="container-fluid">
-        <header class="bg-dark p-2 text-white"><h1 class="text-center">Vonatösszeállítás tervező</h1></header>
-                <?php 
-                    if(!isset($_GET["menu"]))
-                    {
-                        $_GET["menu"] = 1;
-                    }
-                ?>
-                <nav class="navbar navbar-expand-lg bg-body-tertiary">
-                    <div class="container-fluid">
-                        <a class="nav-link <?php linkallapotVizsgal(1);?>" href="<?php echo uri(1);?>">Járműösszeállítás</a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarNav">
-                        <ul class="navbar-nav">
-                            <li class="nav-item">
-                            <a class="nav-link <?php linkallapotVizsgal(2);?>" aria-current="page" href="<?php echo uri(2);?>">Mentett vonatok</a>
-                            </li>
-                            <li class="nav-item">
-                            <a class="nav-link <?php linkallapotVizsgal(3);?>" href="<?php echo uri(3);?>">Admin felület</a>
-                            </li>
-                        </ul>
-                        </div>
-                    </div>
-                </nav>
+        <header class="bg-dark p-2 text-white row">
+            <div class="col-9">
+                <h2>Vonatösszeállítás tervező</h2>
+            </div>
+            <div class="col-1 p-2">
+                <a class="nav-link <?php linkallapotVizsgal(1);?>" href="<?php echo uri(1);?>">Járműösszeállítás</a>
+            </div>
+            <div class="col-1 p-2">
+                <a class="nav-link <?php linkallapotVizsgal(2);?>" aria-current="page" href="<?php echo uri(2);?>">Mentett vonatok</a>
+            </div>
+            <div class="col-1 p-2">
+                <a class="nav-link <?php linkallapotVizsgal(3);?>" href="<?php echo uri(3);?>">Admin felület</a>
+            </div>
+            </header>
+
+        <div class="row bg-dark p-3"></div>
                 <main class="mt-3">
                     <?php require("include/vizsgal.php");?>
                 </main>
