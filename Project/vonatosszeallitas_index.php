@@ -40,7 +40,7 @@ include("include/functions.php");
             background-image: url("kepek/DSC_1830.JPG");
             background-size: cover;
             background-repeat: no-repeat;
-            height:600px;
+            height:585px;
             background-position: center 40%;
         }
 
@@ -67,8 +67,7 @@ include("include/functions.php");
 
             </header>
 
-        <div class="row bg-dark p-3"></div>
-                <main class="row">
+                <main class="row mb-5">
                     <?php require("include/vizsgal.php");?>
                 </main>
 
@@ -78,6 +77,8 @@ include("include/functions.php");
                 <img src="./GYSEV_logo.svg.webp" alt="" class="logo">
                 <img src="./Logo_ÖBB.svg.webp" alt="" class="logo">
                 <img src="./ČD_logo.svg" alt="" class="logo">-->
+
+                <footer class="row bg-dark text-white p-5"></footer>
 
             </div>
 

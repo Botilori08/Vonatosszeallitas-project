@@ -1,60 +1,49 @@
 <div class="col-12">
-
-        <div class="collapse" id="navbarToggleExternalContent" data-bs-theme="dark">
-        <div class="row mb-4" id="tarsasagokHelye"></div>
-        </div>
-        <nav class="navbar navbar-dark bg-dark">
-            <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div class="row bg-dark text-white p-2"><h1>Vonat létrehozása</h1></div>
+        <div class="row">
+            <div class="col-4 mb-4 p-3 border-end border-3" id="tarsasagokHelye">
+                <h2>Járművek kiválasztása</h2>
             </div>
-        </nav>
-        
-            <div class="row ml-2 mr-2" id="adatokUrlap">
-
-                <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post" encrypt="multipart/form-data" id="vonatAdatok">
-                <div class="col-6 ml-2" id="urlap">
-                    
-                    
-                        <h1>Vonat létrehozása</h1>
+            <div class="col-8 mt-2">
+                <div class="row" id="adatokUrlap">
+                    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post" encrypt="multipart/form-data" id="vonatAdatok">
+                    <div class="col-12" id="urlap">
+                        <h2>Vonat adatai</h2>
                         <label for="vonatSzam">Vonatszám</label>
                         <input type="number" name="vonatSzam" id="vonatSzam" class="form-control">
                         <label for="vonatTipus">Vonattípus</label>
                         <input type="text" name="vonatTipus" id="vonatTipus" class="form-control"> 
                         <label for="vonatNev">Vonatnév</label>
                         <input type="text" name="vonatNev" id="vonatNev" class="form-control"><br>
-
-                    
-
-
-                    </div>
-                    <div class="col-6 mr-2 mb-5" id="utvonalMezo">
                         <label for="utvonal">Útvonal</label>
                         <textarea name="utvonal" id="utvonal" class="form-control"></textarea>
-                        <button type="submit" class="btn btn-success mt-3" name="vonatBekuld">Beküldés</button>
-                        
                     </div>
+
                     <input type="hidden" id="rejtettInput" name="szerelveny">
-                
-                </div>
-                <div class="row ml-3">
-                    <div id="vonat" class="col-12 flex-nowrap d-flex overflow-scroll align-items-end mb-5 p-4" name="vonat">
+                    <div id="vonat" class="col-12 flex-nowrap d-flex overflow-scroll align-items-end p-4 mt-5" name="vonat">
                         
 
                     </div>
                 </div>
-                </form> 
-                <button class="btn btn-danger m-3" name="torles" onclick="torles()">Törlés</button>  
+                <div class="row mb-5">
+
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <button type="submit" class="btn btn-success col-8 p-3" name="vonatBekuld">Beküldés</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-danger col-8 p-3" name="torles" onclick="torles()">Törlés</button> 
+                    </div>
+                    
+                </div>
             </div>
-
-            </div>
-
-
+        </div>
         </div>
     </div>
+</form>
 
-    <script>
+<script>
 
 let tarsasagok = [];
 let betoltott;
@@ -78,7 +67,7 @@ async function betolt(fajlNev, divId, mappaNev, logo) {
     const jarmuvek = await valasz.json();
 
     let tarsasagDoboz = document.createElement("details");
-    tarsasagDoboz.className = "border border-black rounded p-3";
+    tarsasagDoboz.className = "border border-black rounded p-3 col-12";
 
     let cim = document.createElement("summary");
     let tarsasagLogo = document.createElement("img");
