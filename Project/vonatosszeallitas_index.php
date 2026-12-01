@@ -50,23 +50,25 @@ include("include/functions.php");
 
 <body>
     <div id="container-fluid">
-        <header class="bg-dark p-2 text-white row">
+        <nav class="row bg-dark text-white">
             <div class="col-9">
                 <h2>Vonatösszeállítás tervező</h2>
             </div>
             <div class="col-1 p-2">
-                <a class="nav-link <?php linkallapotVizsgal(1);?>" href="<?php echo uri(1);?>">Járműösszeállítás</a>
+                <a class="nav-link" href="<?php echo uri(1);?>">Járműösszeállítás</a>
             </div>
             <div class="col-1 p-2">
-                <a class="nav-link <?php linkallapotVizsgal(2);?>" aria-current="page" href="<?php echo uri(2);?>">Mentett vonatok</a>
+                <a class="nav-link" aria-current="page" href="<?php echo uri(2);?>">Mentett vonatok</a>
             </div>
             <div class="col-1 p-2">
-                <a class="nav-link <?php linkallapotVizsgal(3);?>" href="<?php echo uri(3);?>">Admin felület</a>
-            </div>
+                <a class="nav-link" href="<?php echo uri(3);?>">Admin felület</a>
+            </div></nav>
+        <header class="bg-dark p-2 text-white row">
+
             </header>
 
         <div class="row bg-dark p-3"></div>
-                <main class="mt-3">
+                <main class="row">
                     <?php require("include/vizsgal.php");?>
                 </main>
 

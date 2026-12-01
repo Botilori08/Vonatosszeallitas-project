@@ -1,7 +1,16 @@
 <div class="col-12">
-        <div class="row mb-4" id="tarsasagokHelye">
 
+        <div class="collapse" id="navbarToggleExternalContent" data-bs-theme="dark">
+        <div class="row mb-4" id="tarsasagokHelye"></div>
+        </div>
+        <nav class="navbar navbar-dark bg-dark">
+            <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
             </div>
+        </nav>
+        
             <div class="row ml-2 mr-2" id="adatokUrlap">
 
                 <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post" encrypt="multipart/form-data" id="vonatAdatok">
@@ -10,11 +19,11 @@
                     
                         <h1>Vonat létrehozása</h1>
                         <label for="vonatSzam">Vonatszám</label>
-                        <input type="number" name="vonatSzam" id="vonatSzam" class="input-group">
+                        <input type="number" name="vonatSzam" id="vonatSzam" class="form-control">
                         <label for="vonatTipus">Vonattípus</label>
-                        <input type="text" name="vonatTipus" id="vonatTipus" class="input-group"> 
+                        <input type="text" name="vonatTipus" id="vonatTipus" class="form-control"> 
                         <label for="vonatNev">Vonatnév</label>
-                        <input type="text" name="vonatNev" id="vonatNev" class="input-group"><br>
+                        <input type="text" name="vonatNev" id="vonatNev" class="form-control"><br>
 
                     
 
@@ -22,7 +31,7 @@
                     </div>
                     <div class="col-6 mr-2 mb-5" id="utvonalMezo">
                         <label for="utvonal">Útvonal</label>
-                        <textarea name="utvonal" id="utvonal" class="input-group"></textarea>
+                        <textarea name="utvonal" id="utvonal" class="form-control"></textarea>
                         <button type="submit" class="btn btn-success mt-3" name="vonatBekuld">Beküldés</button>
                         
                     </div>
