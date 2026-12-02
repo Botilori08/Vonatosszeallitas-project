@@ -78,7 +78,7 @@ include("include/functions.php");
                 <img src="./Logo_ÖBB.svg.webp" alt="" class="logo">
                 <img src="./ČD_logo.svg" alt="" class="logo">-->
 
-                <footer class="row bg-dark text-white p-5"></footer>
+                <footer class="row bg-dark text-white p-5"><?php include("include/footer.php")?></footer>
 
             </div>
 

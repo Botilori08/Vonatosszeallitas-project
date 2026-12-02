@@ -1,5 +1,5 @@
-<div class="container">
-    <div class="row">
+<div class="container p-5">
+    <div class="row mt-3">
         <div class="card">
             <div class="card-head">
                 <h1>Jármű hozzáadása</h1>
@@ -42,8 +42,9 @@
                 </form>
             </div>
     </div>
-    <div class="row">
-    <div class="card mt-4">
+</div>
+    <div class="row mt-3">
+    <div class="card">
             <div class="card-head">
                 <h1>Vasúttársaság hozzáadása</h1>
                 <hr>
@@ -60,7 +61,8 @@
                 </form>
             </div>
     </div>
-    <div class="row mt-3 mb-5">
+</div>
+    <div class="row mb-5 mt-3">
         <div class="card">
             <div class="card-head">
                 <h1>Kategória hozzáadása</h1>
@@ -284,7 +286,7 @@
         if (isset($_FILES["logoMegadott"]) && $_FILES["logoMegadott"]["error"] === UPLOAD_ERR_OK) 
         {
 
-            $celMappa = "include/logok";
+            $celMappa = "include/logok/";
 
             if (!is_dir($celMappa)) {
                 mkdir($celMappa, 0777, true);
@@ -330,7 +332,7 @@
         
         if(isset($_POST["hozzaadandoKategoriak"]) && htmlspecialchars($_POST["hozzaadandoKategoriak"]))
         {
-            $vagas = explode(PHP_EOL,$_POST["hozzaadandoKategoriak"]);
+            $vagas = explode(PHP_EOL,trim($_POST["hozzaadandoKategoriak"]));
             $kategoriak = $vagas;
         }
 
@@ -338,7 +340,7 @@
 
         if(file_exists($fileNev))
         {
-            $content = file_put_contents($fileNev);
+            $content = file_get_contents($fileNev);
             $adatok = json_decode($content,true);
 
             if(sizeof($adatok) == 0)
@@ -352,18 +354,23 @@
         }
 
 
+        
+
         foreach($kategoriak as $egyAdat)
         {
-            $adatok[] = ["nev"=>$egyAdat,"kepek"=>[]];
+            if(!array_search($egyAdat,$adatok))
+            {
+                $adatok[] = ["nev"=>$egyAdat,"kepek"=>[]];
+            }
         }
 
 
 
-        $forrasString = json_encode($teljesForras);
+        $forrasString = json_encode($adatok,JSON_PRETTY_PRINT);
 
-        fwrite($file,json_encode($teljesForras));
+        file_put_contents($fileNev,$forrasString);
 
-        fclose($file);
+        fclose($fileNev);
 
         
     }

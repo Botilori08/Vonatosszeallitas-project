@@ -32,6 +32,7 @@
                     <div class="col-6">
                         <button type="submit" class="btn btn-success col-8 p-3" name="vonatBekuld">Beküldés</button>
                     </div>
+                    </form>
                     <div class="col-6">
                         <button class="btn btn-danger col-8 p-3" name="torles" onclick="torles()">Törlés</button> 
                     </div>
@@ -41,7 +42,7 @@
         </div>
         </div>
     </div>
-</form>
+
 
 <script>
 
