@@ -101,6 +101,50 @@
                 </form>
             </div>
     </div>
+    <div class="row mb-5 mt-3">
+        <div class="card">
+            <div class="card-head">
+                <h1>Jármű törlése</h1>
+                <hr>
+            </div> 
+            <div class="card-body">
+                <form action="<?php echo uri(3);?>" method="post" enctype="multipart/form-data">
+                <label>Vasúttársaság</label>
+                <select name="tarsasagTorleshez" id="tarsasagTorleshez" class="form-control">
+                    <!--<option value="MAV" default>MÁV</option>
+                    <option value="GYSEV">GYSEV</option>
+                    <option value="OEBB">ÖBB</option>
+                    <option value="CD">CD</option>-->
+                    <?php 
+                        $celUtvonal = 'include/json/*.json';
+
+                        echo $celUtvonal;
+
+                        $fileok = glob($celUtvonal);
+
+                        $optionok = "";
+
+                       for($i = 0; $i < sizeof($fileok); $i++)
+                        {
+                            $tarsasagNev = str_replace("forras.json", "", substr($fileok[$i], 13));
+                            $optionok .= '<option value="'.$tarsasagNev.'">'.$tarsasagNev.'</option>';
+                        }
+
+                        echo $optionok;
+                    
+                    ?>
+                </select>
+                <label>Kategóra</label>
+                <select name="kategoriaTorleshez" id="kategoriaTorleshez" class="form-control">
+                    
+                </select>
+                <label>Jármű</label>
+                <select name="jarmuTorleshez" id="jarmuTorleshez" class="form-control">
+                    
+                </select>
+                <button type="submit" class="btn btn-dark mt-2" name="kategoriaHozzaad">Kategória hozzáadása</button>
+                </form>
+    </div>
     </div>
 </div>
 </div>
@@ -109,25 +153,35 @@
 <script>
 
     let tarsasagKivalaszt = document.getElementById("tarsasagKivalaszt");
+    let tarsasagTorleshez = document.getElementById("tarsasagTorleshez");
+
+    let kategoriaTorleshez = document.getElementById("kategoriaTorleshez");
+
+
+    tarsasagKivalaszt.addEventListener("change",function() {jsonMegszerez(this)});
+    tarsasagTorleshez.addEventListener("change",function() {kategoriakMegszerez(this)});
+    kategoriaTorleshez.addEventListener("DOMContentLoaded",function() {jarmuvekMegszerez(this)});
+
+
+
 
     tarsasagKivalaszt.addEventListener("DOMContentLoaded",function() {jsonMegszerez(tarsasagKivalaszt)});
 
-    tarsasagKivalaszt.addEventListener("change",function() {jsonMegszerez(this)});
+    jsonNeve = "include/json/"+obj.value+"forras.json";
+    
+    
 
-
-    let jsonNeve = "";
-    let optionNevek = [];
+    tarsasagTorleshez.addEventListener("DOMContentLoaded",function() {kategoriakMegszerez(tarsasagTorleshez)});
 
     
+
     function jsonMegszerez(obj)
     {
-        jsonNeve = "include/json/"+obj.value+"forras.json";
-
-        let forras = [];
+        let jsonNeve = "include/json/"+obj.value+"forras.json";
+        let optionNevek = [];
 
         let jarmuTipuskivalaszt = document.getElementById("jarmuTipuskivalaszt");
         
-
         fetch(jsonNeve)
         .then(x => x.json())
         .then(y => 
@@ -156,6 +210,85 @@
             }
         )
     
+    }
+
+   function kategoriakMegszerez(obj)
+    {
+        let jsonNeve = "include/json/"+obj.value+"forras.json";
+        let optionNevek = [];
+
+        let kategoriaTorleshez = document.getElementById("kategoriaTorleshez");
+        
+
+        fetch(jsonNeve)
+        .then(x => x.json())
+        .then(y => 
+            {
+                forras = y;
+
+                console.log(forras);
+                optionNevek = [];
+                forras.forEach(e => {
+                    optionNevek.push(e.nev);
+                });
+
+                console.log(optionNevek);
+
+                kategoriaTorleshez.innerHTML = "";
+
+                optionNevek.forEach(e =>
+                {
+                let option = document.createElement("option");
+                option.value = e;
+                option.innerHTML = e;
+                kategoriaTorleshez.appendChild(option);
+
+                })
+                        
+            }
+        )
+    
+    }
+
+    function jarmuvekMegszerez(obj)
+    {
+        let jsonNeve = "include/json/"+obj.value+"forras.json";
+        let optionNevek = [];
+
+        let jarmuTorleshez = document.getElementById("jarmuTorleshez");
+        
+
+        fetch(jsonNeve)
+        .then(x => x.json())
+        .then(y => 
+            {
+                forras = y;
+
+                console.log(forras);
+                optionNevek = [];
+                forras.forEach(e => {
+                    e.kepek.foreach(x =>
+                        {
+                            optionNevek.push(x);
+                        }
+                    );
+                });
+
+                console.log(optionNevek);
+
+                jarmuTorleshez.innerHTML = "";
+
+                optionNevek.forEach(e =>
+                {
+                let option = document.createElement("option");
+                option.value = e;
+                option.innerHTML = e;
+                jarmuTorleshez.appendChild(option);
+
+                })
+                        
+            }
+        )
     }
 
 </script>
