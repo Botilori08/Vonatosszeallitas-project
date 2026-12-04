@@ -134,7 +134,7 @@
                     
                     ?>
                 </select>
-                <label>Kategóra</label>
+                <label>Kategória</label>
                 <select name="kategoriaTorleshez" id="kategoriaTorleshez" class="form-control">
                     
                 </select>
@@ -204,7 +204,9 @@
                 jarmuTipuskivalaszt.appendChild(option);
 
                 })
-                        
+
+                kategoriakMegszerez(jarmuvekMegszerez);
+
             }
         )
     
@@ -520,12 +522,23 @@
         $json = file_get_contents($forras);
 
         $forrasTomb = json_decode($json);
-        var_dump($forrasTomb);
+        //var_dump($forrasTomb);
 
         /*foreach($forrasTomb as $x => $y)
         {
             echo "$x:$y <br>";
         }*/
+
+        foreach ($forrasTomb as $index => $objektum) 
+        {
+            foreach ($objektum as $kulcs => $ertek)
+            {
+                if($kulcs == htmlspecialchars($_POST["kategoriaTorleshez"]))
+                {
+                    echo $ertek;
+                }
+            }
+        }
 
 
     }
