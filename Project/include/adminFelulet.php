@@ -142,7 +142,7 @@
                 <select name="jarmuTorleshez" id="jarmuTorleshez" class="form-control">
                     
                 </select>
-                <button type="submit" class="btn btn-dark mt-2" name="kategoriaHozzaad">Kategória hozzáadása</button>
+                <button type="submit" class="btn btn-dark mt-2" name="jarmuTorol">Kiválasztott jármű törlése</button>
                 </form>
     </div>
     </div>
@@ -160,7 +160,7 @@
 
     tarsasagKivalaszt.addEventListener("change",function() {jsonMegszerez(this)});
     tarsasagTorleshez.addEventListener("change",function() {kategoriakMegszerez(this)});
-    kategoriaTorleshez.addEventListener("DOMContentLoaded",function() {jarmuvekMegszerez(this)});
+    kategoriaTorleshez.addEventListener("change",function() {jarmuvekMegszerez(this)});
 
 
 
@@ -172,8 +172,6 @@
     
 
     tarsasagTorleshez.addEventListener("DOMContentLoaded",function() {kategoriakMegszerez(tarsasagTorleshez)});
-
-    
 
     function jsonMegszerez(obj)
     {
@@ -244,6 +242,8 @@
                 kategoriaTorleshez.appendChild(option);
 
                 })
+
+                jarmuvekMegszerez(kategoriaTorleshez);
                         
             }
         )
@@ -252,7 +252,8 @@
 
     function jarmuvekMegszerez(obj)
     {
-        let jsonNeve = "include/json/"+obj.value+"forras.json";
+        let tarsasag = document.getElementById("tarsasagTorleshez");
+        let jsonNeve = "include/json/"+tarsasag.value+"forras.json";
         let optionNevek = [];
 
         let jarmuTorleshez = document.getElementById("jarmuTorleshez");
@@ -267,11 +268,16 @@
                 console.log(forras);
                 optionNevek = [];
                 forras.forEach(e => {
-                    e.kepek.foreach(x =>
+
+                    if(obj.value == e.nev)
+                    {   
+                        e.kepek.forEach(x =>
                         {
                             optionNevek.push(x);
                         }
                     );
+                    }
+
                 });
 
                 console.log(optionNevek);
@@ -506,6 +512,22 @@
         fclose($fileNev);
 
         
+    }
+
+    if(isset($_POST["jarmuTorol"]))
+    {
+        $forras = "include/json/".htmlspecialchars($_POST["tarsasagTorleshez"])."forras.json";
+        $json = file_get_contents($forras);
+
+        $forrasTomb = json_decode($json);
+        var_dump($forrasTomb);
+
+        /*foreach($forrasTomb as $x => $y)
+        {
+            echo "$x:$y <br>";
+        }*/
+
+
     }
 
 ?>
